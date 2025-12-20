@@ -45,7 +45,7 @@
     <script src="https://cdn.jsdelivr.net/gh/diversen/pandoc-bootstrap-adaptive-template@959c3622/jquery.sticky-kit.js"></script>
     <meta name="generator" content="pandoc" />
   <meta name="author" content="Bernhard Donaubauer" />
-  <meta name="date" content="2025-12-10" />
+  <meta name="date" content="2025-12-20" />
   <title>Tutorial Vue und Jakarta EE</title>
   <style type="text/css">code{white-space: pre;}</style>
   <!-- ******************************************************************************
@@ -87,7 +87,7 @@
         <ul class="nav pull-right doc-info">
                     <li><p class="navbar-text">Bernhard
 Donaubauer</p></li>
-                              <li><p class="navbar-text">2025-12-10</p></li>
+                              <li><p class="navbar-text">2025-12-20</p></li>
                   </ul>
       </div>
     </div>
@@ -113,6 +113,18 @@ Donaubauer</p></li>
         <li><a href="#visual-studio-code-installieren"
         id="toc-visual-studio-code-installieren"><em>Visual Studio
         Code</em> installieren</a></li>
+        </ul></li>
+        </ul></li>
+        <li><a href="#vue-1" id="toc-vue-1">Vue</a></li>
+        <li><a href="#vue-projekt" id="toc-vue-projekt">Vue Projekt</a>
+        <ul>
+        <li><a href="#vue-projekt-erzeugen"
+        id="toc-vue-projekt-erzeugen">Vue Projekt erzeugen</a></li>
+        <li><a href="#vue-projekt-kompilieren"
+        id="toc-vue-projekt-kompilieren">Vue Projekt kompilieren</a>
+        <ul>
+        <li><a href="#dependencies-nachladen"
+        id="toc-dependencies-nachladen">Dependencies nachladen</a></li>
         </ul></li>
         </ul></li>
         <li><a href="#änderungen" id="toc-änderungen">Änderungen</a>
@@ -160,9 +172,61 @@ vue --version
 installieren</h3>
 <p>Das RPM Paket kann von https://code.visualstudio.com/ kopiert
 werden.</p>
-<pre><code></code></pre>
+<pre><code>dnf install code-1.107.0-1765353617.el8.x86_64.rpm</code></pre>
+<h1 id="vue-1">Vue</h1>
+<h1 id="vue-projekt">Vue Projekt</h1>
+<h2 id="vue-projekt-erzeugen">Vue Projekt erzeugen</h2>
+<p>Der Assistent zum Anlegen eines neuen Projekts kann so aufgerufen
+werden:</p>
+<pre><code>vue ui</code></pre>
+<h2 id="vue-projekt-kompilieren">Vue Projekt kompilieren</h2>
+<h3 id="dependencies-nachladen">Dependencies nachladen</h3>
+<p>Damit die Dependencies installiert werden wechselt man in das
+Projektverzeichnis und ruft <code>npm install</code> auf.</p>
+<p>Dabei kam es bei mir zu Dependency Conflicts wie:</p>
+<pre><code>npm install
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @vue/eslint-config-standard@6.1.0
+npm error Found: eslint-plugin-vue@8.7.1
+npm error node_modules/eslint-plugin-vue
+npm error   dev eslint-plugin-vue@&quot;^8.0.3&quot; from the root project
+npm error   peer eslint-plugin-vue@&quot;^8.0.1&quot; from @vue/eslint-config-typescript@9.1.0
+npm error   node_modules/@vue/eslint-config-typescript
+npm error     dev @vue/eslint-config-typescript@&quot;^9.1.0&quot; from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer eslint-plugin-vue@&quot;^7.0.0&quot; from @vue/eslint-config-standard@6.1.0
+npm error node_modules/@vue/eslint-config-standard
+npm error   dev @vue/eslint-config-standard@&quot;^6.1.0&quot; from the root project
+npm error
+npm error Conflicting peer dependency: eslint-plugin-vue@7.20.0
+npm error node_modules/eslint-plugin-vue
+npm error   peer eslint-plugin-vue@&quot;^7.0.0&quot; from @vue/eslint-config-standard@6.1.0
+npm error   node_modules/@vue/eslint-config-standard
+npm error     dev @vue/eslint-config-standard@&quot;^6.1.0&quot; from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /home/bdonauba/.npm/_logs/2025-12-13T16_57_51_001Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /home/bdonauba/.npm/_logs/2025-12-13T16_57_51_001Z-debug-0.log</code></pre>
+<p>Hier werden Lösungen erwähnt:</p>
+<ul>
+<li>https://github.com/vuejs/eslint-plugin-vue/issues/1931</li>
+<li>https://stackoverflow.com/questions/76139924/eslint-dependency-conflicts-in-vuejs3-app</li>
+<li>https://stackoverflow.com/questions/74075945/conflicting-peer-dependancy-eslint-plugin-vue7-20-0</li>
+<li>https://github.com/vuejs/eslint-config-standard/issues/24</li>
+<li>https://github.com/vuejs/vue-cli/issues/7274</li>
+</ul>
 <h1 id="änderungen">Änderungen</h1>
 <h2 id="doku">Doku</h2>
+<pre><code>2025-12-20 Bernhard Donaubauer vue-cli ist deprecated
+vue-cli ist deprecated und durch Vite ersetzt worden.</code></pre>
 <pre><code>2025-12-10 Bernhard Donaubauer Doku VS Code installation</code></pre>
 <pre><code>2025-12-10 Bernhard Donaubauer Doku Installation von Node und Vue</code></pre>
 <pre><code>2025-12-10 Bernhard Donaubauer Rumpf fuer Doku hinzu</code></pre>
