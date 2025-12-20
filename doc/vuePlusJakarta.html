@@ -164,6 +164,34 @@ v11.3.0
 
 npm --version
 6.4.1</code></pre>
+<p>Um sich anzuzeigen welche node - Versionen installiert sind kann man
+diesen Befehl nutzen:</p>
+<pre><code>nvm list
+       v24.11.1
+-&gt;       system
+default -&gt; 11.3.0 (-&gt; N/A)
+iojs -&gt; N/A (default)
+unstable -&gt; N/A (default)
+node -&gt; stable (-&gt; v24.11.1) (default)
+stable -&gt; 24.11 (-&gt; v24.11.1) (default)
+lts/* -&gt; lts/krypton (-&gt; N/A)
+lts/argon -&gt; v4.9.1 (-&gt; N/A)
+lts/boron -&gt; v6.17.1 (-&gt; N/A)
+lts/carbon -&gt; v8.17.0 (-&gt; N/A)
+lts/dubnium -&gt; v10.24.1 (-&gt; N/A)
+lts/erbium -&gt; v12.22.12 (-&gt; N/A)
+lts/fermium -&gt; v14.21.3 (-&gt; N/A)
+lts/gallium -&gt; v16.20.2 (-&gt; N/A)
+lts/hydrogen -&gt; v18.20.8 (-&gt; N/A)
+lts/iron -&gt; v20.19.6 (-&gt; N/A)
+lts/jod -&gt; v22.21.1 (-&gt; N/A)
+lts/krypton -&gt; v24.12.0 (-&gt; N/A)</code></pre>
+<p>Um eine andere Version von node zu nützen kann man diesen Befehl
+nutzen:</p>
+<pre><code>nvm use node
+Now using node v24.11.1 (npm v11.6.2)</code></pre>
+<p>Mit dem obrigen Befehl wird die Standard node - Version, in diesem
+Fall v24.11.1, gewählt.</p>
 <h3 id="vue-cli-installieren"><em>Vue CLI</em> installieren</h3>
 <pre><code>npm install -g @vue/cli
 vue --version
@@ -225,6 +253,7 @@ npm error A complete log of this run can be found in: /home/bdonauba/.npm/_logs/
 </ul>
 <h1 id="änderungen">Änderungen</h1>
 <h2 id="doku">Doku</h2>
+<pre><code>2025-12-20 Bernhard Donaubauer Hinweise zur Wahl einer node Version</code></pre>
 <pre><code>2025-12-20 Bernhard Donaubauer vue-cli ist deprecated
 vue-cli ist deprecated und durch Vite ersetzt worden.</code></pre>
 <pre><code>2025-12-10 Bernhard Donaubauer Doku VS Code installation</code></pre>
