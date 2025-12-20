@@ -78,13 +78,6 @@ Now using node v24.11.1 (npm v11.6.2)
 Mit dem obrigen Befehl wird die Standard node - Version, in diesem Fall v24.11.1, gewählt.
 
 
-### _Vue CLI_ installieren
-
-```
-npm install -g @vue/cli
-vue --version
-3.7.0
-```
 
 ### _Visual Studio Code_ installieren
 
@@ -97,71 +90,61 @@ dnf install code-1.107.0-1765353617.el8.x86_64.rpm
 
 # Vue
 
-# Vue Projekt 
-
 ## Vue Projekt erzeugen
 
-Der Assistent zum Anlegen eines neuen Projekts kann so aufgerufen werden:
+### Stubs generieren
+
+Laut der [Vue Website](https://vuejs.org/guide/scaling-up/tooling.html) 
+hat vite das vue-cli Package abgelöst.
+
+Ein neues Projekt kann man so erzeugen:
 
 ```
-vue ui
+npm create vue@latest
 ```
 
-## Vue Projekt kompilieren
+Was dieser Befehl genau macht kann man [hier](https://stackoverflow.com/questions/57133219/what-is-the-npm-create-command)
+sehen.
 
-### Dependencies nachladen
-
-Damit die Dependencies installiert werden wechselt man in das
-Projektverzeichnis und ruft `npm install` auf.
-
-Dabei kam es bei mir zu Dependency Conflicts wie:
+### Dependencies installieren
 
 ```
 npm install
-npm error code ERESOLVE
-npm error ERESOLVE could not resolve
-npm error
-npm error While resolving: @vue/eslint-config-standard@6.1.0
-npm error Found: eslint-plugin-vue@8.7.1
-npm error node_modules/eslint-plugin-vue
-npm error   dev eslint-plugin-vue@"^8.0.3" from the root project
-npm error   peer eslint-plugin-vue@"^8.0.1" from @vue/eslint-config-typescript@9.1.0
-npm error   node_modules/@vue/eslint-config-typescript
-npm error     dev @vue/eslint-config-typescript@"^9.1.0" from the root project
-npm error
-npm error Could not resolve dependency:
-npm error peer eslint-plugin-vue@"^7.0.0" from @vue/eslint-config-standard@6.1.0
-npm error node_modules/@vue/eslint-config-standard
-npm error   dev @vue/eslint-config-standard@"^6.1.0" from the root project
-npm error
-npm error Conflicting peer dependency: eslint-plugin-vue@7.20.0
-npm error node_modules/eslint-plugin-vue
-npm error   peer eslint-plugin-vue@"^7.0.0" from @vue/eslint-config-standard@6.1.0
-npm error   node_modules/@vue/eslint-config-standard
-npm error     dev @vue/eslint-config-standard@"^6.1.0" from the root project
-npm error
-npm error Fix the upstream dependency conflict, or retry
-npm error this command with --force or --legacy-peer-deps
-npm error to accept an incorrect (and potentially broken) dependency resolution.
-npm error
-npm error
-npm error For a full report see:
-npm error /home/bdonauba/.npm/_logs/2025-12-13T16_57_51_001Z-eresolve-report.txt
-npm error A complete log of this run can be found in: /home/bdonauba/.npm/_logs/2025-12-13T16_57_51_001Z-debug-0.log
 ```
 
-Hier werden Lösungen erwähnt:
+### weitere Dependencies installieren
 
-* https://github.com/vuejs/eslint-plugin-vue/issues/1931
-* https://stackoverflow.com/questions/76139924/eslint-dependency-conflicts-in-vuejs3-app
-* https://stackoverflow.com/questions/74075945/conflicting-peer-dependancy-eslint-plugin-vue7-20-0
-* https://github.com/vuejs/eslint-config-standard/issues/24
-* https://github.com/vuejs/vue-cli/issues/7274
+```
+npm install vuex --save
+```
+
+### Anwendung in der Entwicklungsumgebung ausführen
+
+```
+npm run dev
+
+> vue-project@0.0.0 dev
+> vite
+
+
+  VITE v7.3.0  ready in 1278 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  Vue DevTools: Open http://localhost:5173/__devtools__/ as a separate window
+  ➜  Vue DevTools: Press Alt(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
+  ➜  press h + enter to show help
+```
+
+
 
 # Änderungen 
 
 ## Doku
 
+~~~
+2025-12-20 Bernhard Donaubauer vue-Projekt mit vite erzeugt und gestartet
+~~~
 ~~~
 2025-12-20 Bernhard Donaubauer Hinweise zur Wahl einer node Version
 ~~~
