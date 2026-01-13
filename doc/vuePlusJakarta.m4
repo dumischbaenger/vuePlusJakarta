@@ -106,7 +106,7 @@ dnf install code-1.107.0-1765353617.el8.x86_64.rpm
 ### Stubs generieren
 
 Laut der [Vue Website](https://vuejs.org/guide/scaling-up/tooling.html) 
-hat vite das vue-cli Package abgelöst.
+hat _vite_ das vue-cli Package abgelöst.
 
 Ein neues Projekt kann man so erzeugen:
 
@@ -147,7 +147,54 @@ npm run dev
   ➜  press h + enter to show help
 ```
 
+### Anwendung bauen und ausführen
 
+#### Build
+
+Was _bpm_ bei diesem Befehl genauh macht kann man in _package.json_ in der Sektion
+_scripts_ sehen.
+
+```
+npm run build
+
+> vue-project@0.0.0 build
+> run-p type-check "build-only {@}" --
+
+
+> vue-project@0.0.0 build-only
+> vite build
+
+
+> vue-project@0.0.0 type-check
+> vue-tsc --build
+
+vite v7.3.0 building client environment for production...
+✓ 47 modules transformed.
+dist/index.html                      0.43 kB │ gzip:  0.29 kB
+dist/assets/AboutView-DhlS7raN.css   0.08 kB │ gzip:  0.10 kB
+dist/assets/index-DVB8kM4A.css       4.20 kB │ gzip:  1.29 kB
+dist/assets/AboutView-VS4_JuQW.js    0.24 kB │ gzip:  0.21 kB
+dist/assets/index-CiFAB84R.js       98.46 kB │ gzip: 38.22 kB
+✓ built in 1.84s
+```
+
+#### Run Build lokal
+
+Nach dem Build steht das _dist_ Verzeichnis mit der Anwendung zu Verfügung. 
+Entrypoint ist dort _index.html_. 
+[Hier](https://stackoverflow.com/questions/69317858/vuejs3-vite-how-to-run-production-build) nachzulesen.
+
+```
+npm run preview
+```
+
+# Vite
+
+## Vite CLI installieren
+
+```
+npm install -D vite
+```
 
 # Änderungen 
 

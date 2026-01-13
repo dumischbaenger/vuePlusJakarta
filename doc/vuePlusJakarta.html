@@ -45,7 +45,7 @@
     <script src="https://cdn.jsdelivr.net/gh/diversen/pandoc-bootstrap-adaptive-template@959c3622/jquery.sticky-kit.js"></script>
     <meta name="generator" content="pandoc" />
   <meta name="author" content="Bernhard Donaubauer" />
-  <meta name="date" content="2025-12-20" />
+  <meta name="date" content="2026-01-13" />
   <title>Tutorial Vue und Jakarta EE</title>
   <style type="text/css">code{white-space: pre;}</style>
   <!-- ******************************************************************************
@@ -87,7 +87,7 @@
         <ul class="nav pull-right doc-info">
                     <li><p class="navbar-text">Bernhard
 Donaubauer</p></li>
-                              <li><p class="navbar-text">2025-12-20</p></li>
+                              <li><p class="navbar-text">2026-01-13</p></li>
                   </ul>
       </div>
     </div>
@@ -128,7 +128,20 @@ Donaubauer</p></li>
         <li><a href="#anwendung-in-der-entwicklungsumgebung-ausführen"
         id="toc-anwendung-in-der-entwicklungsumgebung-ausführen">Anwendung
         in der Entwicklungsumgebung ausführen</a></li>
+        <li><a href="#anwendung-bauen-und-ausführen"
+        id="toc-anwendung-bauen-und-ausführen">Anwendung bauen und
+        ausführen</a>
+        <ul>
+        <li><a href="#build" id="toc-build">Build</a></li>
+        <li><a href="#run-build-lokal" id="toc-run-build-lokal">Run
+        Build lokal</a></li>
         </ul></li>
+        </ul></li>
+        </ul></li>
+        <li><a href="#vite" id="toc-vite">Vite</a>
+        <ul>
+        <li><a href="#vite-cli-installieren"
+        id="toc-vite-cli-installieren">Vite CLI installieren</a></li>
         </ul></li>
         <li><a href="#änderungen" id="toc-änderungen">Änderungen</a>
         <ul>
@@ -205,7 +218,7 @@ werden.</p>
 <h3 id="stubs-generieren">Stubs generieren</h3>
 <p>Laut der <a
 href="https://vuejs.org/guide/scaling-up/tooling.html">Vue Website</a>
-hat vite das vue-cli Package abgelöst.</p>
+hat <em>vite</em> das vue-cli Package abgelöst.</p>
 <p>Ein neues Projekt kann man so erzeugen:</p>
 <pre><code>npm create vue@latest</code></pre>
 <p>Was dieser Befehl genau macht kann man <a
@@ -231,8 +244,44 @@ der Entwicklungsumgebung ausführen</h3>
   ➜  Vue DevTools: Open http://localhost:5173/__devtools__/ as a separate window
   ➜  Vue DevTools: Press Alt(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
   ➜  press h + enter to show help</code></pre>
+<h3 id="anwendung-bauen-und-ausführen">Anwendung bauen und
+ausführen</h3>
+<h4 id="build">Build</h4>
+<p>Was <em>bpm</em> bei diesem Befehl genauh macht kann man in
+<em>package.json</em> in der Sektion <em>scripts</em> sehen.</p>
+<pre><code>npm run build
+
+&gt; vue-project@0.0.0 build
+&gt; run-p type-check &quot;build-only {@}&quot; --
+
+
+&gt; vue-project@0.0.0 build-only
+&gt; vite build
+
+
+&gt; vue-project@0.0.0 type-check
+&gt; vue-tsc --build
+
+vite v7.3.0 building client environment for production...
+✓ 47 modules transformed.
+dist/index.html                      0.43 kB │ gzip:  0.29 kB
+dist/assets/AboutView-DhlS7raN.css   0.08 kB │ gzip:  0.10 kB
+dist/assets/index-DVB8kM4A.css       4.20 kB │ gzip:  1.29 kB
+dist/assets/AboutView-VS4_JuQW.js    0.24 kB │ gzip:  0.21 kB
+dist/assets/index-CiFAB84R.js       98.46 kB │ gzip: 38.22 kB
+✓ built in 1.84s</code></pre>
+<h4 id="run-build-lokal">Run Build lokal</h4>
+<p>Nach dem Build steht das <em>dist</em> Verzeichnis mit der Anwendung
+zu Verfügung. Entrypoint ist dort <em>index.html</em>. <a
+href="https://stackoverflow.com/questions/69317858/vuejs3-vite-how-to-run-production-build">Hier</a>
+nachzulesen.</p>
+<pre><code>npm run preview</code></pre>
+<h1 id="vite">Vite</h1>
+<h2 id="vite-cli-installieren">Vite CLI installieren</h2>
+<pre><code>npm install -D vite</code></pre>
 <h1 id="änderungen">Änderungen</h1>
 <h2 id="doku">Doku</h2>
+<pre><code>2026-01-13 Bernhard Donaubauer npm/vite dev build and preview</code></pre>
 <pre><code>2025-12-20 Bernhard Donaubauer vue-Projekt mit vite erzeugt und gestartet</code></pre>
 <pre><code>2025-12-20 Bernhard Donaubauer Hinweise zur Wahl einer node Version</code></pre>
 <pre><code>2025-12-20 Bernhard Donaubauer vue-cli ist deprecated
