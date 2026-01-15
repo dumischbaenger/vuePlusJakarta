@@ -16,13 +16,12 @@ Die Quellen und die Doku sind auf [https://github.com/dumischbaenger/vuePlusJaka
 
 In diesem Repository ist meine Version des Tutorials _Full-Stack Web Development with Jakarta EE and Vue.js_.
 
-# Vue
+# Vorbereitungen
 
-## Vorbereitungen
 
 Um mit _Vue_ beginnen zu können, brauchen wir zuerst _node_, _npm_, _Vue CLI_ und _VS Code_.
 
-### _node_ und _npm_ installieren
+## _node_ und _npm_ installieren
 
 Für eine einfache und flexible Bereitstellung von _node_ benutzt man am einfachsten
 _nvm_.
@@ -79,7 +78,7 @@ Mit dem obrigen Befehl wird die Standard node - Version, in diesem Fall v24.11.1
 
 
 
-### _Visual Studio Code_ installieren
+## _Visual Studio Code_ installieren
 
 Das RPM Paket kann von https://code.visualstudio.com/ kopiert werden.
 
@@ -189,6 +188,9 @@ npm install -D vite
 
 ## Doku
 
+~~~
+2026-01-15 Bernhard Donaubauer Gliederung der Doku anders
+~~~
 ~~~
 2026-01-13 Bernhard Donaubauer npm/vite dev build and preview
 ~~~
