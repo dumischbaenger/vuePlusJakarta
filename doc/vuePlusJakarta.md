@@ -92,6 +92,11 @@ Das RPM Paket kann von https://code.visualstudio.com/ kopiert werden.
 dnf install code-1.107.0-1765353617.el8.x86_64.rpm
 ```
 
+Neben VS Code sind noch einige Plugins sinnvoll:
+
+* Vue (Official)
+* Debugger for Firefox
+
 # Vue
 
 ## Vue Projekt erzeugen
