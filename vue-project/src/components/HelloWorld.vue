@@ -1,19 +1,31 @@
-<script setup lang="ts">
-defineProps<{
-  msg: string
-}>()
-</script>
 
 <template>
   <div class="greetings">
-    <h1 class="green">{{ msg }}</h1>
+    <h1 class="green">{{ myComputed }}</h1>
     <h3>
+      super berny you did it again cc
       You’ve successfully created a project with
       <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> +
       <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>. What's next?
     </h3>
   </div>
 </template>
+
+<script lang="ts">
+import { defineComponent } from 'vue'
+export default defineComponent({
+  props: {
+    number: {type: Number, default:1},
+    greeting: {type: String, default:"uiui"}
+  },
+  computed: {
+    myComputed() {
+      return this.greeting+this.number;
+    }
+  }
+
+})
+</script>
 
 <style scoped>
 h1 {
