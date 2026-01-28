@@ -87,6 +87,11 @@ Das RPM Paket kann von https://code.visualstudio.com/ kopiert werden.
 dnf install code-1.107.0-1765353617.el8.x86_64.rpm
 ```
 
+Neben VS Code sind noch einige Plugins sinnvoll:
+
+* Vue (Official)
+* Debugger for Firefox
+
 # Vue
 
 ## Vue Projekt erzeugen
@@ -176,6 +181,44 @@ Entrypoint ist dort _index.html_.
 npm run preview
 ```
 
+## Debugger einrichten
+
+Um mit _vscode_ das vue - Projekt zu debuggen, muss man das Chrome bzw Firefox Dev Plugin 
+installiert haben und dann im Projekt im Menü den Punkt _Run_, _Start Debugging_ wählen.
+
+Macht man das das erste mal für ein Projekt werden durch einen Assistenten ein paar
+Auswahlmöglichkeiten gegeben und zum Schluß die Datei _launch.json_ erzeugt.
+
+Diese Datei hat im einfachsten Fall folgenden Inhalt:
+
+```{.json}
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Firefox against localhost",
+            "url": "http://localhost:5173",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}
+```
+
+Hier wird _vscode_ angewiesen zum Debuggen den Browser Chrom zu starten und
+die Anwendung auf dem Localhost Port 5173 zu öffnen. Damit das funktioniert
+muss die Anwendung natürlich vorher auf der Kommandozeile gestartet werden.
+
+Der Aufruf erfolgt im _vue_ Projektverzeichnis und sieht so aus:
+
+```console
+npm run dev
+```
+
 # Vite
 
 ## Vite CLI installieren
@@ -188,6 +231,12 @@ npm install -D vite
 
 ## Doku
 
+~~~
+2026-01-28 Bernhard Donaubauer Hinweise zu VSCode und Debugger
+~~~
+~~~
+2026-01-20 Bernhard Donaubauer VSCode Plugins hinzu
+~~~
 ~~~
 2026-01-15 Bernhard Donaubauer Gliederung der Doku anders
 ~~~
@@ -214,6 +263,15 @@ vue-cli ist deprecated und durch Vite ersetzt worden.
 2025-12-10 Bernhard Donaubauer Rumpf fuer Doku hinzu
 ~~~
 
+
+## Code
+
+~~~
+2026-01-28 Bernhard Donaubauer Buch Seite 62 - VSCode und Debugger funktionieren
+~~~
+~~~
+2026-01-19 Bernhard Donaubauer leeres Projekt
+~~~
 
 
 
