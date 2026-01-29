@@ -110,6 +110,53 @@ npm create vue@latest
 Was dieser Befehl genau macht kann man [hier](https://stackoverflow.com/questions/57133219/what-is-the-npm-create-command)
 sehen.
 
+Neben den _vue_ und _ts_ Dateien wird die Datei _package.json_ erzeugt. Die Datei enthält
+diverse Metainfos zum Projekt, die benötigten Module und in der Sektion _scripts_
+die Befehle, die durch _npm run_ ausgeführt werden. In meinem Fall sieht die Datei so aus:
+
+```{.json .numberLines}
+{
+  "name": "vue-project",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "lint": "eslint . --fix --cache"
+  },
+  "dependencies": {
+    "vue": "^3.5.25",
+    "vue-facing-decorator": "^4.0.1",
+    "vue-router": "^4.6.3",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.3",
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/tsconfig": "^0.8.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "~10.5.1",
+    "jiti": "^2.6.1",
+    "npm-run-all2": "^8.0.4",
+    "typescript": "~5.9.0",
+    "vite": "^7.3.0",
+    "vite-plugin-vue-devtools": "^8.0.5",
+    "vue-tsc": "^3.1.5"
+  }
+}
+
+```
+
+
 ### Dependencies installieren
 
 ```
@@ -231,6 +278,9 @@ npm install -D vite
 
 ## Doku
 
+~~~
+2026-01-29 Bernhard Donaubauer Hinweise zur package.json Datei
+~~~
 ~~~
 2026-01-28 Bernhard Donaubauer Hinweise zu VSCode und Debugger
 ~~~

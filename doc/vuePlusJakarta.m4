@@ -121,6 +121,15 @@ npm create vue@latest
 Was dieser Befehl genau macht kann man [hier](https://stackoverflow.com/questions/57133219/what-is-the-npm-create-command)
 sehen.
 
+Neben den _vue_ und _ts_ Dateien wird die Datei _package.json_ erzeugt. Die Datei enthält
+diverse Metainfos zum Projekt, die benötigten Module und in der Sektion _scripts_
+die Befehle, die durch _npm run_ ausgeführt werden. In meinem Fall sieht die Datei so aus:
+
+```{.json .numberLines}
+m4_include([[../vue-project/package.json]])
+```
+
+
 ### Dependencies installieren
 
 ```
