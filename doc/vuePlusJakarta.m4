@@ -221,7 +221,7 @@ Diese Datei hat im einfachsten Fall folgenden Inhalt:
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Launch Firefox against localhost",
+            "name": "Launch Chrome against localhost",
             "url": "http://localhost:5173",
             "webRoot": "${workspaceFolder}"
         }
