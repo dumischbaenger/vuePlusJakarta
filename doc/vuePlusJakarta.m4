@@ -142,6 +142,37 @@ npm install
 npm install vuex --save
 ```
 
+### Projekt compilieren und Typescript Fehler finden
+
+Um in einem _vite_ Projekt die Typescript Anteile zu kompilieren
+und Fehler anzuzeigen gibt es das Tool _vue-tsc_ aus dem Paket _vite-plugin-checker_.
+
+Um es für ein Projekt zu starten gibt man folgenden Befehl ein:
+
+```{.bash}
+npx vue-tsc --noEmit # Achtung liefert keine Fehler!
+```
+
+Da bei _vite_-Projekten die Datei _tsconfig.json_ keine Code Check
+Regeln enthält, sondern die Datei _tsconfig.app.json_ sie
+enthält, muss man _vue-tsc_ so aufrufen:
+
+
+```{.bash}
+npx vue-tsc -p tsconfig.app.json --noEmit
+```
+
+Um den Befehl nicht immer vollständig eingeben zu müssen, kann man in
+der _scripts_-Sektion von _package.json_ einen Eintrag hinzufügen:
+
+```{.json}
+"scripts": {
+  "check": "vue-tsc -p tsconfig.app.json --noEmit",
+}
+```
+
+
+
 ### Anwendung in der Entwicklungsumgebung ausführen
 
 ```
