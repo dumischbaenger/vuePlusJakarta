@@ -54,7 +54,7 @@ PICS1280:=$(patsubst %.jpg,%.1280.jpg,$(PICS1280))
 
 .PHONY: html htmlself htmlprint zip readme all clean
 
-.SUFFIXES: .m4 .md .html .sc.html .pr.html .zip .png .1280.png .jpg .1280.jpg
+.SUFFIXES: .m4 .md .html .sc.html .pr.html .zip .png .1280.png .jpg .1280.jpg .ff
 
 #BD Suffix - Regeln
 .m4.md:
@@ -78,6 +78,9 @@ PICS1280:=$(patsubst %.jpg,%.1280.jpg,$(PICS1280))
 .html.zip:
 	$(COMPILE_UMASK); zip "$@" "$<"
 
+.html.ff:
+	firefox "$<" > /dev/null 2>/dev/null
+
 
 html: $(MD_FILE) $(HTML_FILE) $(PICS1280)
 
@@ -93,6 +96,9 @@ $(MD_FILE): $(INCLUDES)
 
 $(README_FILE): $(M4_FILE)
 	m4 -P -DM4_GITHUB "$(M4_FILE)" > $(README_FILE)
+
+ff: html
+	firefox vuePlusJakarta.html > /dev/null 2>/dev/null
 
 all: html htmlself htmlprint zip readme
 
