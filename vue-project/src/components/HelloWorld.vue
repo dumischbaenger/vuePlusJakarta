@@ -16,10 +16,11 @@ import { defineComponent } from 'vue'
 export default defineComponent({
   props: {
     number: {type: Number, default:1},
-    greeting: {type: String, default:"uiui"}
+    greeting: {type: String, default:"uiui"},
+    msg: {type: String, default:"mymsg"}
   },
   computed: {
-    myComputed() {
+    myComputed(): string {
       return this.greeting+this.number;
     }
   }
